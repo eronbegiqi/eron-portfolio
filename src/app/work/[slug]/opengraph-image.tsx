@@ -28,7 +28,7 @@ export default async function Image({
         }}
       >
         <div style={{ fontSize: 64, color: "#111111" }}>
-          {caseStudy?.title ?? "Eron Begiqi"}
+          {caseStudy?.title ?? "Eron Begu"}
         </div>
         <div style={{ fontSize: 28, color: "#555555", marginTop: 16 }}>
           {caseStudy?.tagline ?? "Product Designer — B2B SaaS"}
