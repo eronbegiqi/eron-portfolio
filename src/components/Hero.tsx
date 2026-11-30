@@ -167,7 +167,7 @@ export default function Hero() {
             <SplitReveal text="ERON" delay={0.5} />
           </div>
           <div className="text-[clamp(5rem,13vw,11rem)] overflow-hidden -mt-1">
-            <SplitReveal text="BEGIQI" serif delay={0.62} />
+            <SplitReveal text="" serif delay={0.62} />
             <SecretPeriod />
           </div>
         </h1>
