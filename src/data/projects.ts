@@ -24,9 +24,11 @@ export interface Project {
   figmaUrl: string | null;
   thumbnail: string;
   thumbnailAlt: string;
+  /** Kept in the data but left out of the project list. */
+  hidden?: boolean;
 }
 
-export const projects: Project[] = [
+const allProjects: Project[] = [
   // Featured — own case-study pages
   {
     slug: "dealerassist",
@@ -265,6 +267,7 @@ export const projects: Project[] = [
     figmaUrl: "https://mytrackingdevices.com",
     thumbnail: "/work/thumbs/mytrackingdevices.webp",
     thumbnailAlt: "My Tracking Devices website homepage",
+    hidden: true,
   },
   {
     slug: "disposable-gps-tracker",
@@ -277,8 +280,11 @@ export const projects: Project[] = [
     figmaUrl: "https://disposablegpstracker.com",
     thumbnail: "/work/thumbs/disposable-gps-tracker.webp",
     thumbnailAlt: "Disposable GPS Tracker website homepage",
+    hidden: true,
   },
 ];
+
+export const projects = allProjects.filter((p) => !p.hidden);
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
