@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Geist, Geist_Mono, DM_Serif_Display } from "next/font/google";
 import "./globals.css";
-import CustomCursor from "@/components/CustomCursor";
-import EasterEggs from "@/components/EasterEggs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,8 +50,6 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="min-h-full bg-white text-[#111111]">
-        <CustomCursor />
-        <EasterEggs />
         {children}
       </body>
     </html>

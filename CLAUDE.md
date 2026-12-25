@@ -18,7 +18,11 @@ No test suite is configured.
 
 ### Page structure
 
-Single-page site. `src/app/page.tsx` renders all sections sequentially: `Nav → Hero → Work → Services → Clients → About → Contact`. Each section is a standalone component in `src/components/`. The only additional route is `/work/[slug]` for case study detail pages.
+Single-page site. `src/app/(portfolio)/page.tsx` renders all sections sequentially: `Nav → Hero → Work → Services → Clients → About → Contact`. Each section is a standalone component in `src/components/`. The only additional route in that site is `/work/[slug]` for case study detail pages. Both live in the `src/app/(portfolio)/` route group, whose layout mounts the custom cursor and easter eggs.
+
+### Role pages
+
+Pages made for one type of job sit next to that group (`src/app/applied-ai/` is the first). They have their own look, use the normal cursor and are `noindex`. `roleSites` in `next.config.ts` maps a subdomain to each page. Copy must only claim what the project's code can show.
 
 ### Project and case study data
 
@@ -36,4 +40,4 @@ The contact section opens via the `?contact=open` search param. `ContactSearchPa
 
 ### Fonts and motion
 
-Three font variables: `--font-geist-sans` (body), `--font-geist-mono`, `--font-dm-serif` (display/italic accents). Framer Motion for animations. Custom cursor managed globally by `CustomCursor` (mounts in the root layout). `EasterEggs` is a client component also mounted globally for interaction surprises.
+Three font variables: `--font-geist-sans` (body), `--font-geist-mono`, `--font-dm-serif` (display/italic accents). Framer Motion for animations. `CustomCursor` and `EasterEggs` are client components mounted in the `(portfolio)` layout only.

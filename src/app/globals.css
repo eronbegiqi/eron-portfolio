@@ -96,6 +96,6 @@
   }
 
   @media (hover: hover) and (pointer: fine) {
-    * { cursor: none !important; }
+    body:has([data-custom-cursor]) * { cursor: none !important; }
   }
 }
