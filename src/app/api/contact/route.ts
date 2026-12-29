@@ -26,7 +26,8 @@ export async function POST(req: Request) {
   }
 
   try {
-    await resend.emails.send({
+    // Resend returns its errors instead of throwing them.
+    const { error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: "eronbegiqi8@gmail.com",
       replyTo: email,
@@ -64,6 +65,7 @@ export async function POST(req: Request) {
         </html>
       `,
     });
+    if (error) throw new Error(error.message);
 
     return NextResponse.json({ success: true });
   } catch (err) {

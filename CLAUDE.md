@@ -24,6 +24,10 @@ Single-page site. `src/app/(portfolio)/page.tsx` renders all sections sequential
 
 Pages made for one type of job sit next to that group (`src/app/applied-ai/` is the first). They have their own look, use the normal cursor and are `noindex`. `roleSites` in `next.config.ts` maps a subdomain to each page. Copy must only claim what the project's code can show.
 
+### Games page
+
+`src/app/games/` is the public tester signup page (`/games`), also with its own look and the normal cursor. `src/data/games.ts` lists the games people can pick. `/api/testers` saves Android signups to one Resend segment per game (needs a full access `RESEND_API_KEY`) and emails every signup. Adding `public/games/rustys-claw.webp` (16:9) shows that picture on the page and on its card.
+
 ### Project and case study data
 
 `src/data/projects.ts` — the authoritative list powering the Work section grid. Each project has a `slug`, `featured` flag (featured = large card, non-featured = wall), `hasCaseStudy` boolean, and `builtByMe` flag. `thumbnail` paths are checked at build time via `src/lib/image-exists.ts` — `thumbnailExists` is passed as a prop rather than checked client-side.
