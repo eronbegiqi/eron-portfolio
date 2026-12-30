@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
 import Image, { getImageProps } from "next/image";
-import { EWorksLogo } from "@/components/EWorksLogo";
+import { Logo } from "@/components/Logo";
 import { imageExists } from "@/lib/image-exists";
 import { cn } from "@/lib/utils";
 
@@ -177,7 +177,7 @@ export default function AppliedAIPage() {
 
       <header className={cn(wrap, "flex flex-wrap items-center gap-x-[clamp(12px,2.4vw,32px)] gap-y-2 py-6")}>
         <a href="#top" className={cn("mr-auto flex min-h-12 items-center", focus)}>
-          <EWorksLogo className="block h-auto w-[clamp(136px,43vw,184px)]" sunClassName="fill-[#f5412f]" />
+          <Logo className="block h-auto w-[clamp(136px,43vw,184px)]" sunClassName="fill-[#f5412f]" />
         </a>
         <nav aria-label="Main" className="flex gap-8 max-md:order-3 max-md:w-full">
           {[
@@ -344,7 +344,7 @@ export default function AppliedAIPage() {
             </ul>
           </div>
           <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-[#111318] pt-6">
-            <EWorksLogo className="block h-auto w-52" />
+            <Logo className="block h-auto w-52" />
             <p>Eron Begiqi, Prishtina</p>
           </div>
         </div>
