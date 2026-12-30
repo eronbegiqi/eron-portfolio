@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { MIRA_ORIGIN } from "./src/lib/mira";
 
 /** Subdomains that open a role page. Each one also needs adding to the Vercel project. */
 const roleSites = [{ host: "ai.eronworks.xyz", page: "/applied-ai" }];
@@ -11,7 +12,8 @@ const nextConfig: NextConfig = {
         has: [{ type: "host" as const, value: host }],
         destination: page,
       })),
-      afterFiles: [],
+      // Pictures, scripts and music of the Mira games. Their pages are in src/app/mira.
+      afterFiles: [{ source: "/mira/:path+", destination: `${MIRA_ORIGIN}/:path+` }],
       fallback: [],
     };
   },

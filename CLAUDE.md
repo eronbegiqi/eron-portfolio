@@ -26,7 +26,11 @@ Pages made for one type of job sit next to that group (`src/app/applied-ai/` is 
 
 ### Games page
 
-`src/app/games/` is the public tester signup page (`/games`), also with its own look and the normal cursor. `src/data/games.ts` lists the games people can pick. `/api/testers` saves Android signups to one Resend segment per game (needs a full access `RESEND_API_KEY`) and emails every signup. Adding `public/games/rustys-claw.webp` (16:9) shows that picture on the page and on its card.
+`src/app/games/` is the public page for all of Eron's games and apps (`/games`), also with its own look and the normal cursor. `src/data/games.ts` lists what people can sign up to test. Browser games are listed in the page itself. `/api/testers` saves Android signups to one Resend segment, `App testers` (the free plan allows only three segments), and writes what each person picked to the contact property `testing`. It needs a full access `RESEND_API_KEY` and emails every signup.
+
+### Mira games
+
+`/mira` and `/mira/2` show two browser games that live in their own Vercel project (`mira-last-lantern`). `src/lib/mira.ts` fetches the page and adds a `<base>` tag, and a rewrite in `next.config.ts` passes on the pictures, scripts and music. Changes to the games go in that project, not here.
 
 ### Project and case study data
 
