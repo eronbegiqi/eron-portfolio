@@ -27,10 +27,10 @@ export const games: Game[] = [
     cover: "/games/waddlejet-card.webp",
   },
   {
-    slug: "small-fry",
-    title: "Small Fry",
+    slug: "paper-gulp",
+    title: "Paper Gulp",
     status: "Coming soon",
-    cover: "/games/small-fry.webp",
+    cover: "/games/paper-gulp-card.webp",
   },
   {
     slug: "dailyme",

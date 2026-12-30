@@ -260,11 +260,11 @@ export default function GamesPage() {
             className="bg-[#1f6fc4] text-white"
           />
           <ComingSoon
-            title="Small Fry"
+            title="Paper Gulp"
             text="Eat smaller fish, dodge bigger ones, and grow until you fill the ocean. The whole sea looks cut from paper."
-            image="/games/small-fry.webp"
-            alt="Small Fry title screen: an orange striped fish in a paper-cut ocean"
-            height={900}
+            image="/games/paper-gulp.webp"
+            alt="Paper Gulp: a small orange fish swims from a big blue one in a paper-cut ocean"
+            height={781}
             className="bg-[#0f5c66] text-white"
           />
         </div>
