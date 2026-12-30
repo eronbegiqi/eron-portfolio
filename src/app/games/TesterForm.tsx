@@ -77,9 +77,9 @@ export default function TesterForm({ games }: { games: (Game & { coverExists: bo
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <fieldset className="min-w-0" aria-describedby={gameError ? "game-error" : undefined}>
-        <legend className={legend}>Pick a game, or both</legend>
+        <legend className={legend}>What do you want to test?</legend>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
-          {games.map(({ slug, title, status, cover, coverExists }) => {
+          {games.map(({ slug, title, status, cover, coverExists }, i) => {
             const on = picked.includes(slug);
             return (
               <label
@@ -87,6 +87,7 @@ export default function TesterForm({ games }: { games: (Game & { coverExists: bo
                 className={cn(
                   "relative flex cursor-pointer flex-col overflow-hidden rounded-xl outline-2 outline-[#c3c7d1] transition-[outline-color] hover:outline-[#767b89]",
                   "has-focus-visible:ring-3 has-focus-visible:ring-[#0b3f9f] has-focus-visible:ring-offset-6",
+                  i === 0 && "col-span-2",
                   on && "outline-4 outline-[#0b3f9f] hover:outline-[#0b3f9f]"
                 )}
               >
@@ -98,9 +99,9 @@ export default function TesterForm({ games }: { games: (Game & { coverExists: bo
                   onChange={() => toggle(slug)}
                   className="sr-only"
                 />
-                <span className="relative block aspect-[5/4] bg-[#e4572e]">
+                <span className={cn("relative block bg-[#e4572e]", i === 0 ? "aspect-[5/2]" : "aspect-[8/5]")}>
                   {coverExists ? (
-                    <Image src={cover} alt="" fill sizes="(min-width: 640px) 240px, 45vw" className="object-cover" />
+                    <Image src={cover} alt="" fill sizes={i === 0 ? "(min-width: 640px) 480px, 90vw" : "(min-width: 640px) 240px, 45vw"} className="object-cover" />
                   ) : (
                     <span
                       aria-hidden="true"
@@ -129,7 +130,7 @@ export default function TesterForm({ games }: { games: (Game & { coverExists: bo
         </div>
         {gameError && (
           <p id="game-error" role="alert" className="mt-3 text-base font-semibold text-[#a8200d]">
-            Pick at least one game.
+            Pick at least one.
           </p>
         )}
       </fieldset>

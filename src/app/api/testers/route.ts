@@ -2,43 +2,59 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { games, type Game } from "@/data/games";
 
-const segmentName = (game: Game) => `${game.title} testers`;
+// Resend's free plan allows three segments, so everyone shares one. The property says what each person picked.
+const SEGMENT = "App testers";
+const PROPERTY = "testing";
 
-/** Finds the Resend segment for each game, and creates the ones that don't exist yet. */
-async function segmentIds(resend: Resend, chosen: Game[]) {
+async function segmentId(resend: Resend) {
   const { data, error } = await resend.segments.list({ limit: 100 });
   if (error) throw new Error(error.message);
-
-  const ids: string[] = [];
-  for (const game of chosen) {
-    const name = segmentName(game);
-    const existing = data.data.find((segment) => segment.name === name);
-    if (existing) {
-      ids.push(existing.id);
-      continue;
-    }
-    const created = await resend.segments.create({ name });
-    if (created.error) throw new Error(created.error.message);
-    ids.push(created.data.id);
-  }
-  return ids;
+  const existing = data.data.find((segment) => segment.name === SEGMENT);
+  if (existing) return existing.id;
+  const created = await resend.segments.create({ name: SEGMENT });
+  if (created.error) throw new Error(created.error.message);
+  return created.data.id;
 }
 
-/** Only Android testers go into a game's segment, so each segment can be used for Google Play invites. */
-async function saveContact(resend: Resend, tester: { name: string; email: string }, chosen: Game[]) {
-  const segments = await segmentIds(resend, chosen);
-  const { error } = await resend.contacts.create({
-    email: tester.email,
-    firstName: tester.name,
-    segments: segments.map((id) => ({ id })),
-  });
-  if (!error) return;
-  if (!segments.length) throw new Error(error.message);
+async function ensureProperty(resend: Resend) {
+  const { data, error } = await resend.contactProperties.list({ limit: 100 });
+  if (error) throw new Error(error.message);
+  if (data.data.some((property) => property.key === PROPERTY)) return;
+  const created = await resend.contactProperties.create({ key: PROPERTY, type: "string" });
+  if (created.error) throw new Error(created.error.message);
+}
 
-  // The address may already be a contact, for example someone who comes back for a second game.
-  for (const segmentId of segments) {
-    const added = await resend.contacts.segments.add({ email: tester.email, segmentId });
-    if (added.error) throw new Error(`${error.message} / ${added.error.message}`);
+/** Only Android testers go into the segment, so it can be used for Google Play invites. */
+async function saveContact(resend: Resend, tester: { name: string; email: string; android: boolean }, chosen: Game[]) {
+  const { name, email, android } = tester;
+  await ensureProperty(resend);
+  const segment = android ? await segmentId(resend) : null;
+  const picks = chosen.map((game) => game.title);
+
+  const found = await resend.contacts.get({ email });
+  if (found.error && found.error.name !== "not_found") throw new Error(found.error.message);
+
+  if (!found.data) {
+    const { error } = await resend.contacts.create({
+      email,
+      firstName: name,
+      properties: { [PROPERTY]: picks.join(", ") },
+      segments: segment ? [{ id: segment }] : [],
+    });
+    if (error) throw new Error(error.message);
+    return;
+  }
+
+  // Someone who comes back for another game keeps what they picked before.
+  const before = String(found.data.properties?.[PROPERTY]?.value ?? "").split(", ").filter(Boolean);
+  const { error } = await resend.contacts.update({
+    email,
+    properties: { [PROPERTY]: [...new Set([...before, ...picks])].join(", ") },
+  });
+  if (error) throw new Error(error.message);
+  if (segment) {
+    const added = await resend.contacts.segments.add({ email, segmentId: segment });
+    if (added.error) throw new Error(added.error.message);
   }
 }
 
@@ -63,7 +79,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Please check your name and email." }, { status: 400 });
   }
   if (!chosen.length) {
-    return NextResponse.json({ error: "Pick at least one game." }, { status: 400 });
+    return NextResponse.json({ error: "Pick at least one." }, { status: 400 });
   }
   if (!process.env.RESEND_API_KEY) {
     console.error("Tester signup failed: RESEND_API_KEY is not set");
@@ -74,14 +90,14 @@ export async function POST(req: Request) {
 
   let listError = "";
   try {
-    await saveContact(resend, { name, email }, phone === "Android" ? chosen : []);
+    await saveContact(resend, { name, email, android: phone === "Android" }, chosen);
   } catch (err) {
     listError = err instanceof Error ? err.message : String(err);
     console.error("Could not save tester to Resend:", listError);
   }
 
   const { error: emailError } = await resend.emails.send({
-    from: "Game Testers <onboarding@resend.dev>",
+    from: "App Testers <onboarding@resend.dev>",
     to: "eronbegiqi8@gmail.com",
     replyTo: email,
     subject: `New tester: ${name} (${phone})`,
@@ -89,7 +105,7 @@ export async function POST(req: Request) {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${phone}`,
-      `Games: ${chosen.map((game) => game.title).join(", ")}`,
+      `Wants to test: ${chosen.map((game) => game.title).join(", ")}`,
       "",
       listError
         ? `NOT saved to your Resend contacts, so keep this email. Reason: ${listError}`

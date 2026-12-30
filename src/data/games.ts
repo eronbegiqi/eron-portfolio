@@ -1,3 +1,4 @@
+/** Things people can sign up to test. The first one is shown largest in the form. */
 export interface Game {
   slug: string;
   title: string;
@@ -11,12 +12,30 @@ export const games: Game[] = [
     slug: "chalkline",
     title: "Chalkline",
     status: "Looking for testers now",
-    cover: "/games/chalkline-rack.webp",
+    cover: "/games/chalkline-club.webp",
   },
   {
     slug: "rustys-claw",
     title: "Rusty’s Claw",
-    status: "Coming soon",
+    status: "Test opens soon",
     cover: "/games/rustys-claw.webp",
+  },
+  {
+    slug: "waddlejet",
+    title: "Waddlejet",
+    status: "Coming soon",
+    cover: "/games/waddlejet-card.webp",
+  },
+  {
+    slug: "small-fry",
+    title: "Small Fry",
+    status: "Coming soon",
+    cover: "/games/small-fry.webp",
+  },
+  {
+    slug: "dailyme",
+    title: "DailyMe",
+    status: "Coming soon",
+    cover: "/games/dailyme.webp",
   },
 ];
