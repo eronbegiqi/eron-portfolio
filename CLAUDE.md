@@ -36,7 +36,7 @@ Pages made for one type of job sit next to that group (`src/app/applied-ai/`, `s
 
 `src/data/projects.ts` — the authoritative list powering the Work section grid. Each project has a `slug`, `featured` flag (featured = large card, non-featured = wall), `hasCaseStudy` boolean, and `builtByMe` flag. `thumbnail` paths are checked at build time via `src/lib/image-exists.ts` — `thumbnailExists` is passed as a prop rather than checked client-side.
 
-`src/data/case-studies.ts` — detailed data for case study pages at `/work/[slug]`. Slugs must match `projects.ts`. Each case study has typed `phases`, `gallery` (items typed as `"wide"`, `"pair"`, or `"mobile"`), and per-project theming (`from`, `to`, `accent`, `gridColor`) for the hero gradient. `[TODO]` markers in data fields are placeholders the client hasn't provided yet.
+`src/data/case-studies.ts` — detailed data for case study pages at `/work/[slug]`. Slugs must match `projects.ts`. Each case study has typed `phases`, `gallery` (items typed as `"wide"`, `"pair"`, or `"mobile"`), and per-project theming (`from`, `to`, `accent`, `gridColor`) for the hero gradient. `[TODO]` markers in data fields are placeholders the client hasn't provided yet. A case study is public only when its project has `hasCaseStudy: true`. Set it once no `[TODO]` is left; until then `/work/[slug]` redirects to `/#work`.
 
 ### Contact panel
 

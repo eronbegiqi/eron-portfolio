@@ -1,11 +1,11 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/data/case-studies";
 import { getProject } from "@/data/projects";
 import { imageExists } from "@/lib/image-exists";
 import CaseStudy from "@/components/CaseStudy";
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return caseStudies.filter((c) => getProject(c.slug)?.hasCaseStudy).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +15,7 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
-  if (!caseStudy) return {};
+  if (!caseStudy || !getProject(slug)?.hasCaseStudy) return {};
   return {
     title: `${caseStudy.title} — Eron Begiqi`,
     description: caseStudy.tagline,
@@ -30,12 +30,14 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   const caseStudy = getCaseStudy(slug);
   if (!caseStudy) notFound();
+  // Unfinished case studies stay hidden. Old links go to the list of projects.
+  if (!getProject(slug)?.hasCaseStudy) redirect("/#work");
 
   const nextCaseStudy = getNextCaseStudy(slug);
   const nextProjectMeta = nextCaseStudy ? getProject(nextCaseStudy.slug) : undefined;
 
   const nextProject =
-    nextCaseStudy && nextProjectMeta
+    nextCaseStudy && nextProjectMeta?.hasCaseStudy
       ? {
           slug: nextCaseStudy.slug,
           title: nextCaseStudy.title,
