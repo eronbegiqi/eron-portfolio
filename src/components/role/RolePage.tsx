@@ -2,6 +2,7 @@ import { Archivo } from "next/font/google";
 import { Logo } from "@/components/Logo";
 import { imageExists } from "@/lib/image-exists";
 import { cn } from "@/lib/utils";
+import "./motion.css";
 import { body, button, focus, h2, wrap } from "./ui";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
@@ -39,7 +40,7 @@ export function RolePage({ theme, nav, contact, children }: Props) {
   ];
 
   return (
-    <div id="top" className={cn(archivo.className, "text-base", theme.page)}>
+    <div id="top" className={cn(archivo.className, "role-page text-base", theme.page)}>
       <a
         href="#main"
         className={cn(
@@ -56,7 +57,7 @@ export function RolePage({ theme, nav, contact, children }: Props) {
         </a>
         <nav aria-label="Main" className="flex gap-8 max-md:order-3 max-md:w-full">
           {nav.map(({ label, href }) => (
-            <a key={href} href={href} className={cn("py-3 underline-offset-4 hover:underline", focus)}>
+            <a key={href} href={href} className={cn("py-3", focus)}>
               {label}
             </a>
           ))}
@@ -69,7 +70,7 @@ export function RolePage({ theme, nav, contact, children }: Props) {
       <main id="main">{children}</main>
 
       <footer id="contact" className={theme.footer}>
-        <div className={cn(wrap, "pb-8 pt-[clamp(64px,6.7vw,96px)]")}>
+        <div className={cn(wrap, "pb-8 pt-[clamp(88px,11vw,168px)]")}>
           <div className="grid gap-x-16 gap-y-8 lg:grid-cols-[1.9fr_1fr]">
             <div>
               <h2 className={h2}>{contact.title}</h2>
@@ -78,14 +79,14 @@ export function RolePage({ theme, nav, contact, children }: Props) {
             <ul className="-mt-2 text-lg">
               {contacts.map(({ label, href }) => (
                 <li key={href}>
-                  <a href={href} className={cn("inline-block py-2.5 underline underline-offset-4 hover:no-underline", focus)}>
+                  <a href={href} className={cn("inline-block py-2.5 underline underline-offset-4", focus)}>
                     {label}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-current pt-6">
+          <div className="mt-[clamp(64px,8vw,120px)] flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-current pt-6">
             <Logo className="block h-auto w-52" />
             <p>Eron Begiqi, Prishtina</p>
           </div>

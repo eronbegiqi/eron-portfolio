@@ -1,0 +1,120 @@
+/* Motion of the role pages. All of it is off for people who prefer reduced motion,
+   and the pages are complete without it. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The logo stays in place while the page changes. The change itself is in globals.css. */
+  .role-page header .logo {
+    view-transition-name: logo;
+  }
+
+  html:has(.role-page) {
+    scroll-behavior: smooth;
+  }
+
+  /* First screen: headline, text and picture come in one after the other. */
+  .role-page main > section:first-child > *,
+  .role-page main picture {
+    animation: role-rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .role-page main > section:first-child > :nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .role-page main picture {
+    display: block;
+    animation-delay: 0.16s;
+  }
+
+  /* The rest rises as it is scrolled into view. Browsers without scroll timelines just show it. */
+  @supports (animation-timeline: view()) {
+    .role-page main > section:not(:first-child) :is(h2, li, dl > div, .rise) {
+      animation: role-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 200px;
+    }
+    /* Neighbours in a row follow each other. */
+    .role-page main > section:not(:first-child) :is(li, dl > div):nth-child(3n + 2) {
+      animation-range: entry 30px entry 230px;
+    }
+    .role-page main > section:not(:first-child) :is(li, dl > div):nth-child(3n) {
+      animation-range: entry 60px entry 260px;
+    }
+  }
+
+  /* Pictures lift a little under the pointer. */
+  .role-page .lift {
+    transition: translate 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) {
+    .role-page :is(li, article):hover .lift {
+      translate: 0 -8px;
+    }
+  }
+
+  /* Links: the line under them moves. */
+  .role-page a {
+    transition-property: color, background-color, border-color, text-underline-offset, background-size, scale;
+    transition-duration: 0.2s;
+  }
+
+  /* Logo: the sun goes round once, the letters hop and the "o" rolls. */
+  .logo {
+    overflow: visible;
+  }
+  .logo-sun {
+    transform-origin: 80px 50px;
+    transition: rotate 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .logo-letter:nth-child(2) {
+    transform-origin: 179px 62px;
+    transition: rotate 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) {
+    :is(.logo, a:has(> .logo)):hover .logo-sun {
+      rotate: 1turn;
+    }
+    :is(.logo, a:has(> .logo)):hover .logo-letter {
+      animation: logo-hop 0.45s cubic-bezier(0.3, 0, 0.3, 1);
+    }
+    :is(.logo, a:has(> .logo)):hover .logo-letter:nth-child(2) {
+      rotate: 180deg;
+    }
+  }
+  a:focus-visible > .logo .logo-sun {
+    rotate: 1turn;
+  }
+  .logo-letter:nth-child(2) {
+    animation-delay: 0.05s !important;
+  }
+  .logo-letter:nth-child(3) {
+    animation-delay: 0.1s !important;
+  }
+  .logo-letter:nth-child(4) {
+    animation-delay: 0.15s !important;
+  }
+  .logo-letter:nth-child(5) {
+    animation-delay: 0.2s !important;
+  }
+}
+
+/* Lines that grow under the menu links and move under text links. */
+.role-page nav a {
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 10px) / 0 2px no-repeat;
+}
+.role-page nav a:hover {
+  background-size: 100% 2px;
+}
+.role-page a.underline:hover {
+  text-underline-offset: 7px;
+}
+
+@keyframes role-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes logo-hop {
+  40% {
+    translate: 0 -14px;
+  }
+}

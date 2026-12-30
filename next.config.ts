@@ -5,6 +5,7 @@ import { MIRA_ORIGIN } from "./src/lib/mira";
 const roleSites = [
   { host: "ai.eronworks.xyz", page: "/applied-ai" },
   { host: "design.eronworks.xyz", page: "/product-designer" },
+  { host: "engineer.eronworks.xyz", page: "/design-engineer" },
 ];
 
 const nextConfig: NextConfig = {

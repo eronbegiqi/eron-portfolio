@@ -99,3 +99,27 @@
     body:has([data-custom-cursor]) * { cursor: none !important; }
   }
 }
+
+/* Page transition between pages opened with a normal link. Both pages have to opt in, so it is set for the whole site. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: page-leave 0.18s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: page-arrive 0.36s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+@keyframes page-leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}

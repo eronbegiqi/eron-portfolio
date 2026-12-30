@@ -152,7 +152,7 @@ export default function ProductDesignerPage() {
           width={2400}
           height={1500}
           sizes="(min-width: 1280px) 1200px, 94vw"
-          className="mt-16 block h-auto w-full rounded-lg"
+          className="rise mt-16 block h-auto w-full rounded-lg"
         />
         <p className="mt-4 leading-normal text-[#474c57]">
           The same job at reception and on the mechanic’s phone. Real product, demo data.
@@ -173,7 +173,7 @@ export default function ProductDesignerPage() {
         </a>
       </section>
 
-      <section className={cn(wrap, "pb-[clamp(64px,6.7vw,96px)]")}>
+      <section className={cn(wrap, "pb-[clamp(88px,11vw,168px)]")}>
         <h2 className={h2}>More product work</h2>
         <ul className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {more.map(({ title, text, role, src, href }) => (
@@ -184,7 +184,7 @@ export default function ProductDesignerPage() {
                 width={2400}
                 height={1500}
                 sizes="(min-width: 1280px) 584px, (min-width: 768px) 46vw, 94vw"
-                className="block h-auto w-full rounded-lg"
+                className="lift block h-auto w-full rounded-lg"
               />
               <h3 className={cn(h3, "mb-3 mt-5")}>{title}</h3>
               <p className={cn(body, "text-[#474c57]")}>{text}</p>
