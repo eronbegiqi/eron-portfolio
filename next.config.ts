@@ -2,7 +2,10 @@ import type { NextConfig } from "next";
 import { MIRA_ORIGIN } from "./src/lib/mira";
 
 /** Subdomains that open a role page. Each one also needs adding to the Vercel project. */
-const roleSites = [{ host: "ai.eronworks.xyz", page: "/applied-ai" }];
+const roleSites = [
+  { host: "ai.eronworks.xyz", page: "/applied-ai" },
+  { host: "design.eronworks.xyz", page: "/product-designer" },
+];
 
 const nextConfig: NextConfig = {
   async rewrites() {

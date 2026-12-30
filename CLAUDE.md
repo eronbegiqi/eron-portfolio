@@ -22,7 +22,7 @@ Single-page site. `src/app/(portfolio)/page.tsx` renders all sections sequential
 
 ### Role pages
 
-Pages made for one type of job sit next to that group (`src/app/applied-ai/` is the first). They share one look (Archivo, the `Logo` (sun and "Works") in header and footer, same menu, buttons and spacing) and each has its own accent colour. They use the normal cursor and are `noindex`. `roleSites` in `next.config.ts` maps a subdomain to each page. Copy must only claim what the project's code can show. When a picture in `public/` changes, give it a new file name: the image cache keeps serving the old one under the same name.
+Pages made for one type of job sit next to that group (`src/app/applied-ai/`, `src/app/product-designer/`). They share one look from `src/components/role/` (Archivo, the `Logo` (sun and "Works") in header and footer, same menu, buttons and spacing) and each has its own accent colour. They use the normal cursor and are `noindex`. `roleSites` in `next.config.ts` maps a subdomain to each page. Copy must only claim what the project's code can show. When a picture in `public/` changes, give it a new file name: the image cache keeps serving the old one under the same name.
 
 ### Games page
 

@@ -116,8 +116,8 @@ const allProjects: Project[] = [
     builtByMe: true,
     hasCaseStudy: false,
     figmaUrl: "https://motoshop-ks.com",
-    thumbnail: "/work/thumbs/motoshop-ks.webp",
-    thumbnailAlt: "Motoshop KS dashboard showing motorcycle inventory and bookings",
+    thumbnail: "/work/thumbs/motoshop-app.webp",
+    thumbnailAlt: "Motoshop KS job at reception and the same job on the mechanic's phone",
   },
   {
     slug: "ardellion",
